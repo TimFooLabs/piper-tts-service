@@ -1,0 +1,14 @@
+[Unit]
+Description=Piper TTS Web Service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/piper-tts-service/piper_tts_service.py
+WorkingDirectory=/opt/piper-tts-service
+Restart=on-failure
+RestartSec=5
+Environment=PIPER_PORT=9999
+
+[Install]
+WantedBy=default.target
